@@ -6,12 +6,11 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Layout } from "@/components/site/Layout";
 import Index from "./pages/Index.tsx";
 import About from "./pages/About.tsx";
-import WhyDignoria from "./pages/WhyDignoria.tsx";
+import ReefLedger from "./pages/ReefLedger.tsx";
 import WhatWeDo from "./pages/WhatWeDo.tsx";
-import WhoWeServe from "./pages/WhoWeServe.tsx";
-import OurApproach from "./pages/OurApproach.tsx";
+import Partnerships from "./pages/Partnerships.tsx";
 import Insights from "./pages/Insights.tsx";
-import JoinUs from "./pages/JoinUs.tsx";
+import Careers from "./pages/Careers.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -27,16 +26,19 @@ const App = () => (
           <Route element={<Layout />}>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
-            <Route path="/why-dignoria" element={<WhyDignoria />} />
+            <Route path="/reefledger" element={<ReefLedger />} />
             <Route path="/what-we-do" element={<WhatWeDo />} />
-            <Route path="/who-we-serve" element={<WhoWeServe />} />
-            <Route path="/our-approach" element={<OurApproach />} />
+            <Route path="/partnerships" element={<Partnerships />} />
             <Route path="/insights" element={<Insights />} />
+            <Route path="/careers" element={<Careers />} />
+            <Route path="/why-dignoria" element={<Navigate to="/reefledger" replace />} />
+            <Route path="/who-we-serve" element={<Navigate to="/partnerships" replace />} />
+            <Route path="/our-approach" element={<Navigate to="/what-we-do" replace />} />
             <Route path="/solution" element={<Navigate to="/what-we-do" replace />} />
-            <Route path="/join" element={<JoinUs />} />
+            <Route path="/join" element={<Navigate to="/careers" replace />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
-          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>

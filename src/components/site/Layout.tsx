@@ -3,23 +3,32 @@ import { useEffect } from "react";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { Seo } from "./Seo";
-import { Ocean } from "./Ocean";
+import { ReefCanvas } from "./ReefCanvas";
 
-const ScrollToTop = () => {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+/** Scrolls to the top on a new page, or to the anchor when the link has one. */
+const ScrollManager = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) { window.scrollTo(0, 0); return; }
+    const id = decodeURIComponent(hash.slice(1));
+    const t = window.setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90 });
+    }, 60);
+    return () => window.clearTimeout(t);
+  }, [pathname, hash]);
   return null;
 };
 
 export const Layout = () => (
-  <div className="relative min-h-screen flex flex-col isolate">
-    <Ocean />
-    <ScrollToTop />
+  <>
+    <ReefCanvas />
+    <ScrollManager />
     <Seo />
     <SiteHeader />
-    <main className="flex-1 pt-20">
+    <main id="main">
       <Outlet />
     </main>
     <SiteFooter />
-  </div>
+  </>
 );
