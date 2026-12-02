@@ -41,8 +41,8 @@ export default {
         },
       },
       fontFamily: {
-        display: ['Syne', 'ui-sans-serif', 'sans-serif'],
-        literary: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        display: ['Raleway', 'ui-sans-serif', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
         sans: ['"Inter Variable"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
